@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our First 6 Months ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400;1,9..144,600&family=Literata:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#140F2B; --bg-deep-3:#2B1D4E;
+  --gold:#E8B96A; --blush:#F0A6B2; --cream:#F6EEE2; --lavender:#9A8BC0;
+  --line: rgba(246,238,226,0.14);
+}
+*{ box-sizing:border-box; }
+html,body{
+  margin:0; padding:0; min-height:100%;
+  background: radial-gradient(ellipse at 50% -10%, var(--bg-deep-3), var(--bg-deep) 60%);
+  color:var(--cream); font-family:'Literata', serif; overflow-x:hidden;
+}
+#starfield{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+#confetti-canvas{ position:fixed; inset:0; z-index:5; pointer-events:none; }
+.app{ position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding: 7vh 6vw; }
+#stage{ width:100%; max-width:560px; display:flex; flex-direction:column; align-items:center;
+  text-align:center; animation: rise 0.9s ease both; }
+@keyframes rise{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+.constellation{ width:112px; height:102px; margin-bottom: 1.8rem; opacity:0.92; flex-shrink:0; }
+.constellation .thread{ fill:none; stroke:var(--blush); stroke-width:1.4; stroke-linecap:round;
+  stroke-dasharray:340; transition: stroke-dashoffset 1.2s cubic-bezier(.4,.8,.3,1);
+  filter: drop-shadow(0 0 4px rgba(240,166,178,0.5)); }
+.constellation .star{ fill:var(--lavender); transition: fill 0.6s ease, filter 0.6s ease; }
+.constellation .star.lit{ fill:var(--gold); filter: drop-shadow(0 0 5px rgba(232,185,106,0.9)); }
+.eyebrow{ font-family:'Caveat', cursive; font-size:1.3rem; color:var(--blush); margin:0 0 0.5rem; }
+.chapter-num{ font-family:'Fraunces', serif; font-style:italic; font-size:0.92rem; color:var(--gold);
+  letter-spacing:0.08em; margin-bottom:0.4rem; }
+h1{ font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+  font-size:clamp(1.9rem, 6vw, 3rem); line-height:1.1; margin:0 0 0.5rem; }
+.tagline{ font-family:'Fraunces', serif; font-style:italic; color:var(--lavender); font-size:1.05rem; margin:0 0 1.2rem; }
+.dates{ display:flex; align-items:center; justify-content:center; gap:0.9rem;
+  font-family:'Fraunces', serif; font-weight:300; color:var(--lavender); font-size:1.02rem; margin:0.5rem 0 1.4rem; }
+.dates .arrow{ color:var(--gold); }
+.typewriter{ min-height:2.6em; font-family:'Fraunces', serif; font-style:italic; font-size:1.1rem;
+  max-width:36ch; line-height:1.55; }
+.typewriter .cursor{ display:inline-block; width:1px; background:var(--gold); animation: blink 0.9s steps(1) infinite; }
+@keyframes blink{ 50%{opacity:0;} }
+.prose{ font-size:1.02rem; line-height:1.75; color:var(--cream); max-width:42ch; white-space:pre-line; }
+.prose + .prose{ margin-top:0.9rem; }
+.footnote{ font-family:'Caveat', cursive; color:var(--lavender); font-size:1.05rem; margin-top:1rem; max-width:38ch; }
+.btn{ margin-top:2.2rem; font-family:'Literata', serif; font-size:1rem; color:var(--bg-deep);
+  background: linear-gradient(135deg, var(--gold), #f0cf94); border:none; border-radius:999px;
+  padding:0.85rem 2rem; cursor:pointer; box-shadow:0 8px 24px rgba(232,185,106,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease; }
+.btn:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(232,185,106,0.35); }
+.btn:focus-visible{ outline:2px solid var(--blush); outline-offset:3px; }
+.btn:disabled{ cursor:default; opacity:0.5; transform:none; box-shadow:none; }
+.btn.ghost{ background:rgba(246,238,226,0.06); color:var(--cream); border:1px solid var(--line); box-shadow:none; }
+.btn.ghost:hover{ background:rgba(246,238,226,0.1); }
+.photos{ display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center; margin: 1rem 0; }
+.photo-slot{ width:150px; height:150px; border-radius:14px; overflow:hidden; position:relative;
+  border:1px dashed var(--line); background: rgba(246,238,226,0.03); flex-shrink:0; }
+.photo-slot.lg{ width:220px; height:150px; }
+.photo-slot img{ width:100%; height:100%; object-fit:cover; display:block; }
+.photo-slot .ph-label{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:'Caveat', cursive; font-size:0.85rem; color:var(--lavender); text-align:center; padding:6px; }
+.timeline{ width:100%; text-align:left; display:flex; flex-direction:column; gap:1.2rem; margin: 0.6rem 0 1.6rem;
+  max-height:56vh; overflow-y:auto; padding-right:4px; }
+.tl-item{ border-left:2px solid var(--line); padding-left:1rem; position:relative; }
+.tl-item::before{ content:""; position:absolute; left:-5px; top:4px; width:8px; height:8px; border-radius:50%;
+  background:var(--gold); box-shadow:0 0 6px rgba(232,185,106,0.7); }
+.tl-date{ font-family:'Fraunces', serif; font-style:italic; color:var(--gold); font-size:0.92rem; }
+.tl-text{ font-size:0.96rem; line-height:1.5; margin-top:0.15rem; }
+.tl-photo{ margin-top:0.6rem; }
+.card{ width:100%; background:rgba(246,238,226,0.055); border:1px solid var(--line);
+  backdrop-filter: blur(14px); border-radius:22px; padding:1.9rem 1.5rem; }
+.question{ font-family:'Fraunces', serif; font-weight:500; font-size:1.25rem; margin:0 0 1.4rem; line-height:1.35; }
+.options{ display:grid; gap:0.65rem; }
+.option{ text-align:left; font-family:'Literata', serif; font-size:0.96rem; color:var(--cream);
+  background:rgba(246,238,226,0.045); border:1px solid var(--line); border-radius:14px;
+  padding:0.8rem 1.05rem; cursor:pointer; transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease; }
+.option:hover{ background:rgba(246,238,226,0.09); transform:translateX(2px); }
+.option:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.option.correct{ border-color:var(--gold); background:rgba(232,185,106,0.16); }
+.option.wrong{ border-color:var(--blush); background:rgba(240,166,178,0.1); opacity:0.6; }
+.option[disabled]{ cursor:default; }
+.freetext{ width:100%; font-family:'Literata', serif; font-size:1rem; color:var(--cream);
+  background:rgba(246,238,226,0.045); border:1px solid var(--line); border-radius:14px;
+  padding:0.8rem 1rem; resize:none; }
+.freetext:focus-visible{ outline:2px solid var(--gold); }
+.freetext:disabled{ opacity:0.6; }
+.feedback{ font-family:'Caveat', cursive; font-size:1.25rem; color:var(--blush); min-height:1.5em; margin-top:1rem; line-height:1.4; }
+@media (prefers-reduced-motion: reduce){
+  #stage{ animation:none; } .btn{ transition:none; }
+  .constellation .thread, .constellation .star{ transition:none; }
+}
+</style>
+</head>
+<body>
+<canvas id="starfield"></canvas>
+<canvas id="confetti-canvas"></canvas>
+<div class="app"><div id="stage"></div></div>
+
+<script>
+/* =====================================================================
+   HOW TO ADD YOUR PHOTOS
+   Create a folder named "photos" next to this file, and drop images in
+   using the exact filenames referenced below. Missing files just show
+   a soft placeholder box instead — nothing breaks.
+   HOW TO EDIT TEXT / ANSWERS
+   Everything lives in the STORY object below. Search for a phrase to
+   find it. Anything without a firm answer shows a free-text field for
+   Eva instead of a right/wrong question.
+   HOW TO CHANGE THE PAUSE BETWEEN QUESTIONS
+   Search for "setTimeout(advanceAfterItem" — there are 3 lines (one per
+   question type). All 3 are currently set to 3000 (3 seconds).
+   ===================================================================== */
+
+const STORY = {
+  intro: {
+    eyebrow: "a little something for you",
+    title: "Happy 6 Months",
+    subtitle: "Eva & Naël",
+    dateStart: "07.02.2026",
+    dateEnd: "07.08.2026",
+    typewriter: "Every love story is beautiful... but ours is my favorite."
+  },
+  chapters: [
+    {
+      label: "Chapter One", title: "The Beginning", tagline: "The day everything started.",
+      intro: {
+        text: `It was one of those freezing January afternoons in Munich, but honestly, I barely noticed the cold. Under my black AIGLE coat, I was sweating from pure nervousness. After months of messages, calls, and late-night conversations, the moment had finally arrived.
+
+I was waiting in front of a pharmacy, just a few steps away from the meeting point we had agreed on. I tried to look relaxed, but my heart was racing.
+
+Then, in the distance, I spotted someone approaching. She was wearing the famous CARHARTT leather jacket she had talked about so much before even buying it, making it instantly familiar to me despite the fact that we had never met in person.
+
+There was just one problem: neither of us had ever seen the other in real life.
+
+So we did what any two slightly nervous people would do... we called each other to make sure we had found the right person. As I looked across the street at the woman holding her phone, standing exactly where we had agreed to meet, everything suddenly clicked.
+
+It was her.
+
+And there she was, right in front of me. The beautiful woman who, without either of us knowing it yet, would go on to fill my days, my nights, my thoughts, and my heart for the next six months.
+
+The cold disappeared. The stress disappeared. All that remained was that moment.`,
+        photos: ["meeting-1.png","meeting-2.png","meeting-3.png"],
+        footnote: "22.01.26 ~ A cold January afternoon. The beginning of everything that followed. 💙"
+      },
+      items: [
+        { type:"mcq", text:"Where did we meet?",
+          options:["At Contipark in Munich, across from Marienplatz","In the Englischer Garten","At a café near Marienplatz","At Munich's main station"],
+          correct:0, noteRight:"Of course you remember my baby❤️", noteWrong:"Close... but I'll forgive you.." },
+        { type:"mcq", text:"Who sent the first message? (in English, already very charming)",
+          options:["Me","You","At the same time","A friend / an app introduced us"],
+          correct:0, noteRight:"I was in full charming mode.. i mean who would not be? With these shonen augen?", noteWrong:"No no, that brave soul was me 😂" },
+        { type:"mcq", text:"What was our first real date?",
+          options:["Contipark, then dinner at Morso & Hako Ramen","A picnic in the park","A movie downtown","A Sunday brunch"],
+          correct:0, noteRight:"You should have seen my smile after this evening.. je t'aime tellement Eva", noteWrong:"Bitteeeee Eva?(My girly girl will never be wrong on this, do not try to make me mad, you coding guys)" },
+        { type:"mcq", text:"When did we officially become a couple?",
+          options:["Booking our Paris trip, at my place on Frauenstraße, right before Paint Your Style","At the Reezy concert","The night we met","On Valentine's Day"],
+          correct:0, noteRight:"It was again a wonderful afternoon aha.. we were doing so much by this time, i am so hyped for us to be back on track soon", noteWrong:"Bitteeeee Eva?(My girly girl will never be wrong on this, do not try to make me mad, you coding guys)" },
+        { type:"vote", text:"What was my very first impression of you?",
+          options:["Absolutely smitten","Absolutely smitten","Absolutely smitten","The answer A (absolutely smitten :))"],
+          notes:{
+            0:"I found you so cute and i was so happy just to see you. I fell for your eyes, your hair, the way you smelled, that shy little smile of yours... your laugh, your stories. That was the beginning of us.",
+            1:"I found you so cute and i was so happy just to see you. I fell for your eyes, your hair, the way you smelled, that shy little smile of yours... your laugh, your stories. That was the beginning of us.",
+            2:"I found you so cute and i was so happy just to see you. I fell for your eyes, your hair, the way you smelled, that shy little smile of yours... your laugh, your stories. That was the beginning of us.",
+            3:"I found you so cute and i was so happy just to see you. I fell for your eyes, your hair, the way you smelled, that shy little smile of yours... your laugh, your stories. That was the beginning of us."
+          } }
+      ]
+    },
+    {
+      label: "Chapter Two", title: "Us Being Us", tagline: "The little things that make us... us.",
+      intro: {
+        text: "The day you called me by my ENTIRE name even my mother's one 😂 (what was this discussion topic... Eva & Nael what are you both doing BAHAH) and even US cuties :))",
+        photos: ["us-1.jpeg","us-2.jpg"]
+      },
+      items: [
+        { type:"vote", text:"Who takes longer to reply to texts?", options:["Me","You","Both of us"],
+          notes:{0:"Mhhh yes sometimes i can be terrible on that... sorry Evi", 1:"Yes sometimes aswell you can be good on that ahah but nothing crazy, you just try your best to answer, whenever you have time :)", 2:"A true championship duo of slow replies 😂"} },
+        { type:"vote", text:"Who's more stubborn?", options:["Me","You","Both of us"],
+          notes:{0:"I plead guilty Evi", 1:"There is no other options.. it is really me on this question aha", 2:"There is no other options.. it is really me on this question aha"} },
+        { type:"vote", text:"Who's the cuddlier one?", options:["Me","You","Both of us"],
+          notes:{0:"I am on my side always up for a cuddle", 1:"It's you and I'll say it for you 🥹", 2:"Two people who love cuddling we were lucky to find each other 🥹 "} },
+        { type:"free", text:"What's the phrase I repeat to you the most?", placeholder:"Your answer…",
+          note:"I did not do nothing ? BAHA" },
+        { type:"vote", text:"Which emoji best represents us?", options:["😂","❤️","🥹","A, B und C"],
+          notes:{0:"We laugh a lot, that's true.",1:"You are a part of my heart so that is true :))",2:"We are sometimes really sentimental.. but nothing wrong aha",3:"We are always funny sentimental and we love each other.. what a question you guys"} }
+      ]
+    },
+    {
+      label: "Chapter Three", title: "Our Best Memories", tagline: "Every picture tells a story.",
+      timeline: [
+        { date:"September 11, 2025", text:"First message on Instagram.", photo:"ig-message.jpg" },
+        { date:"January 22, 2026", text:"First time meeting in person: Contipark, Morso, Hako Ramen." },
+        { date:"January 24, 2026", text:"Our first concert together: Reezy at the Olympiahalle.", photo:"concert-1.jpg" },
+        { date:"February 7, 2026", text:"The official ask to be a couple.", photo:"feb7.jpg" },
+        { date:"February 14, 2026", text:"Our first Valentine's Day + our first little getaway: Salzburg.", photo:"valentine.jpg" },
+        { date:"March 9, 2026", text:"Eva's first birthday together with me." },
+        { date:"March 27 – April 6, 2026", text:"Our first trip to Paris, staying at my parents'." },
+        { date:"April 4, 2026", text:"Our very first photo together, taken during that Paris trip.", photo:"paris-first-photo.jpg" },
+        { date:"July 10, 2026", text:"We donated blood together a first for me.", photo:"donation.jpg" },
+        { date:"?", text:"Our first time meeting my dad and Mimi, in Neumarkt I lost the exact date when I deleted WhatsApp. Eva, help me out! 😅" }
+      ],
+      items: [
+        { type:"free", text:"Where was this photo taken?", placeholder:"Your answer…", photos:["memory-1.jpg"] },
+        { type:"mcq", text:"Which memory would I most like to relive?",
+          options:["Bardolino","Salzburg","The Reezy concert","Our first date"],
+          correct:0, noteRight:"I cherish every day with you, but Bardolino stays in a league of its own.", noteWrong:"A beautiful memory too, but that's not the one." },
+        { type:"free", text:"What song immediately makes me think of you?", placeholder:"Your answer…" },
+        { type:"free", text:"What was the date we met my dad and Mimi in Neumarkt?", placeholder:"Help me, I lost it 😅" }
+      ]
+    },
+    {
+      label: "Chapter Four", title: "The Future & The Grand Finale", tagline: "Chapter 1 completed.",
+      intro: { photos:["us-recent-1.jpg"] },
+      items: [
+        { type:"free", text:"Our next dream destination?", placeholder:"Your answer…" },
+        { type:"free", text:"What project am I most looking forward to with you?", placeholder:"Your answer…" },
+        { type:"free", text:"What pet would we adopt?", placeholder:"Your answer…" },
+        { type:"free", text:"If I had to sum up our story in one word…", placeholder:"Your answer…" },
+        { type:"free", text:"My greatest happiness from these past 6 months?", placeholder:"Your answer…" }
+      ]
+    }
+  ],
+  finale: {
+    title: "Congratulations",
+    line1: "Whatever your score was…",
+    line2: "Exactly six months ago, I asked you a question.",
+    line3: "Today, I have a new one.",
+    question: "Would you agree to keep writing this story with me? ❤️",
+    yes: "Yes, forever ❤️",
+    no: "No"
+  }
+};
+
+/* ===================== ENGINE ===================== */
+const stage = document.getElementById('stage');
+let starsLit = 0;
+const TOTAL_STARS = STORY.chapters.length;
+
+const steps = [{ kind:"intro" }];
+STORY.chapters.forEach((ch, ci) => {
+  if(ch.intro) steps.push({ kind:"chapterIntro", chapterIndex:ci });
+  if(ch.timeline) steps.push({ kind:"timeline", chapterIndex:ci });
+  ch.items.forEach((it, ii) => steps.push({ kind:"question", chapterIndex:ci, itemIndex:ii }));
+});
+steps.push({ kind:"finale" });
+let stepPtr = 0;
+function next(){ stepPtr++; render(steps[stepPtr]); }
+
+const HEART_POINTS = [[56,26],[36,10],[12,30],[20,60],[56,96],[96,58],[86,26]].slice(0, Math.max(TOTAL_STARS,3));
+function heartPath(){
+  return `M ${HEART_POINTS[0][0]} ${HEART_POINTS[0][1]} ` +
+    HEART_POINTS.slice(1).map(p=>`L ${p[0]} ${p[1]}`).join(" ") + ` L ${HEART_POINTS[0][0]} ${HEART_POINTS[0][1]}`;
+}
+function constellationSVG(){
+  const stars = HEART_POINTS.map((p,i)=>`<circle class="star ${i<starsLit?'lit':''}" cx="${p[0]}" cy="${p[1]}" r="3.2"/>`).join("");
+  return `<svg class="constellation" viewBox="0 0 112 102"><path class="thread" d="${heartPath()}" style="stroke-dashoffset:${340-(340*(starsLit/TOTAL_STARS))}"/>${stars}</svg>`;
+}
+function lightStar(){ starsLit = Math.min(starsLit+1, TOTAL_STARS); }
+
+function photoSlot(filename, big){
+  return `<div class="photo-slot${big?' lg':''}"><img src="photos/${filename}" alt="" loading="lazy"
+    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <div class="ph-label" style="display:none">📷<br>${filename}</div></div>`;
+}
+
+function typewrite(el, text, speed=32){
+  el.textContent = ""; let i = 0;
+  const cursor = document.createElement('span'); cursor.className = 'cursor'; cursor.textContent = '|';
+  (function step(){
+    if(i <= text.length){ el.textContent = text.slice(0,i); el.appendChild(cursor); i++; setTimeout(step, speed); }
+  })();
+}
+
+function render(step){
+  stage.style.animation = 'none'; void stage.offsetWidth; stage.style.animation = '';
+  if(step.kind === "intro") return renderIntro();
+  if(step.kind === "chapterIntro") return renderChapterIntro(STORY.chapters[step.chapterIndex]);
+  if(step.kind === "timeline") return renderTimeline(STORY.chapters[step.chapterIndex]);
+  if(step.kind === "question") return renderQuestion(STORY.chapters[step.chapterIndex], step.itemIndex, step.chapterIndex);
+  if(step.kind === "finale") return renderFinale();
+}
+
+function renderIntro(){
+  const s = STORY.intro;
+  stage.innerHTML = `${constellationSVG()}
+    <p class="eyebrow">${s.eyebrow}</p><h1>${s.title}</h1><p class="tagline">${s.subtitle}</p>
+    <div class="dates"><span>${s.dateStart}</span><span class="arrow">↓</span><span>${s.dateEnd}</span></div>
+    <p class="typewriter" id="tw"></p><button class="btn" id="go">❤️ Start our story</button>`;
+  typewrite(document.getElementById('tw'), s.typewriter);
+  document.getElementById('go').addEventListener('click', (e)=>{ e.target.disabled = true; next(); });
+}
+
+function renderChapterIntro(ch){
+  const photos = ch.intro.photos ? `<div class="photos">${ch.intro.photos.map(f=>photoSlot(f)).join("")}</div>` : "";
+  stage.innerHTML = `${constellationSVG()}
+    <p class="chapter-num">${ch.label}</p><h1>${ch.title}</h1>
+    ${ch.tagline ? `<p class="tagline">${ch.tagline}</p>` : ""}
+    ${photos}
+    ${ch.intro.text ? `<p class="prose">${ch.intro.text}</p>` : ""}
+    ${ch.intro.footnote ? `<p class="footnote">${ch.intro.footnote}</p>` : ""}
+    <button class="btn" id="go">Continue</button>`;
+  document.getElementById('go').addEventListener('click', (e)=>{ e.target.disabled = true; next(); });
+}
+
+function renderTimeline(ch){
+  stage.innerHTML = `${constellationSVG()}
+    <p class="chapter-num">${ch.label}</p><h1>${ch.title}</h1>
+    ${ch.tagline ? `<p class="tagline">${ch.tagline}</p>` : ""}
+    <div class="timeline">${ch.timeline.map(t=>`<div class="tl-item"><div class="tl-date">${t.date}</div><div class="tl-text">${t.text}</div>${t.photo?`<div class="tl-photo">${photoSlot(t.photo,true)}</div>`:""}</div>`).join("")}</div>
+    <button class="btn" id="go">Continue</button>`;
+  document.getElementById('go').addEventListener('click', (e)=>{ e.target.disabled = true; next(); });
+}
+
+function renderQuestion(ch, idx, ci){
+  const it = ch.items[idx];
+  const total = ch.items.length;
+  const photos = it.photos ? `<div class="photos">${it.photos.map(f=>photoSlot(f)).join("")}</div>` : "";
+  let answered = false; // guard: prevents a second click from queuing a second advance timer
+
+  if(it.type === "mcq"){
+    stage.innerHTML = `${constellationSVG()}
+      <p class="chapter-num">${ch.label} · Question ${idx+1}/${total}</p>${photos}
+      <div class="card"><p class="question">${it.text}</p><div class="options" id="opts"></div><p class="feedback" id="fb"></p></div>`;
+    const opts = document.getElementById('opts');
+    it.options.forEach((opt,i)=>{
+      const b = document.createElement('button'); b.className = 'option'; b.textContent = opt;
+      b.addEventListener('click', ()=>{
+        if(answered) return; answered = true;
+        [...opts.children].forEach((bb,j)=>{ bb.disabled = true;
+          if(j===it.correct) bb.classList.add('correct'); else if(j===i) bb.classList.add('wrong'); });
+        const right = i===it.correct;
+        document.getElementById('fb').textContent = right ? `❤️ ${it.noteRight}` : it.noteWrong;
+        if(right) burstConfetti();
+        setTimeout(advanceAfterItem(ch,ci), 3000);
+      });
+      opts.appendChild(b);
+    });
+    return;
+  }
+  if(it.type === "vote"){
+    stage.innerHTML = `${constellationSVG()}
+      <p class="chapter-num">${ch.label} · Question ${idx+1}/${total}</p>${photos}
+      <div class="card"><p class="question">${it.text}</p><div class="options" id="opts"></div><p class="feedback" id="fb"></p></div>`;
+    const opts = document.getElementById('opts');
+    it.options.forEach((opt,i)=>{
+      const b = document.createElement('button'); b.className = 'option'; b.textContent = opt;
+      b.addEventListener('click', ()=>{
+        if(answered) return; answered = true;
+        [...opts.children].forEach(bb=>bb.disabled = true);
+        b.classList.add('correct');
+        document.getElementById('fb').textContent = it.notes[i] || "";
+        setTimeout(advanceAfterItem(ch,ci), 3000);
+      });
+      opts.appendChild(b);
+    });
+    return;
+  }
+  if(it.type === "free"){
+    stage.innerHTML = `${constellationSVG()}
+      <p class="chapter-num">${ch.label} · Question ${idx+1}/${total}</p>${photos}
+      <div class="card"><p class="question">${it.text}</p>
+        <textarea class="freetext" id="ft" rows="2" placeholder="${it.placeholder||'Your answer…'}"></textarea>
+        <p class="feedback" id="fb"></p></div>
+      <button class="btn ghost" id="go" style="margin-top:1.4rem;">Continue</button>`;
+    const goBtn = document.getElementById('ft') && document.querySelector('#go');
+    document.getElementById('go').addEventListener('click', (e)=>{
+      if(answered) return; answered = true;
+      e.target.disabled = true;
+      document.getElementById('ft').disabled = true;
+      document.getElementById('fb').textContent = it.note || "Noted 💛";
+      setTimeout(advanceAfterItem(ch,ci), 3000);
+    });
+    return;
+  }
+}
+
+function advanceAfterItem(ch, ci){
+  return () => {
+    const isLastItemOfChapter = steps[stepPtr+1] && (steps[stepPtr+1].kind !== "question" || steps[stepPtr+1].chapterIndex !== ci);
+    if(isLastItemOfChapter) lightStar();
+    next();
+  };
+}
+
+function renderFinale(){
+  const f = STORY.finale;
+  stage.innerHTML = `${constellationSVG()}<h1>${f.title}</h1><p class="prose">${f.line1}</p>
+    <p class="typewriter" id="tw"></p>
+    <p class="question" id="qline" style="display:none; font-family:'Fraunces',serif; font-style:italic; font-size:1.3rem; margin-top:1.2rem;">${f.question}</p>
+    <div id="btns" style="display:none; gap:1rem; margin-top:2rem; position:relative;">
+      <button class="btn" id="yes">${f.yes}</button><button class="btn ghost" id="no">${f.no}</button></div>`;
+  setTimeout(()=>{ typewrite(document.getElementById('tw'), `${f.line2} ${f.line3}`, 30); }, 400);
+  setTimeout(()=>{
+    document.getElementById('qline').style.display = 'block';
+    document.getElementById('btns').style.display = 'flex';
+    burstConfetti();
+  }, 3200);
+  setTimeout(()=>{
+    const noBtn = document.getElementById('no');
+    if(!noBtn) return;
+    noBtn.addEventListener('mouseenter', ()=>{
+      const x = (Math.random()-0.5)*160, y = (Math.random()-0.5)*60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    document.getElementById('yes').addEventListener('click', (e)=>{
+      e.target.disabled = true;
+      stage.innerHTML = `${constellationSVG()}<h1>Always ❤️</h1><p class="prose">Thank you for making these first six months the best of my life. I can't wait to write every next chapter with you. I love you.</p>`;
+      starsLit = TOTAL_STARS;
+      burstConfetti(); setTimeout(burstConfetti, 400); setTimeout(burstConfetti, 800);
+    });
+  }, 3300);
+}
+
+render(steps[0]);
+
+(function(){
+  const canvas = document.getElementById('starfield'); const ctx = canvas.getContext('2d');
+  let w,h,stars=[];
+  function resize(){
+    w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight;
+    stars = Array.from({length: Math.floor(w*h/9000)}, ()=>({
+      x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.3+0.2,
+      s:Math.random()*0.02+0.005, p:Math.random()*Math.PI*2 }));
+  }
+  window.addEventListener('resize', resize); resize();
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    stars.forEach(st=>{
+      const tw = reduced ? 1 : 0.5+0.5*Math.sin(t*st.s+st.p);
+      ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(246,238,226,${0.25+tw*0.55})`; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+(function(){
+  const canvas = document.getElementById('confetti-canvas'); const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  let particles = [];
+  window.burstConfetti = function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = ['#E8B96A','#F0A6B2','#F6EEE2','#9A8BC0'];
+    for(let i=0;i<26;i++){
+      particles.push({ x:canvas.width/2, y:canvas.height*0.4, vx:(Math.random()-0.5)*6, vy:Math.random()*-6-2,
+        g:0.18, r:Math.random()*3+2, c:colors[Math.floor(Math.random()*colors.length)], life:90 });
+    }
+  };
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{ p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.life--;
+      ctx.globalAlpha = Math.max(p.life/90,0); ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); });
+    ctx.globalAlpha = 1; particles = particles.filter(p=>p.life>0);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
